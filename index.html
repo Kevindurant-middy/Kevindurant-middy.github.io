@@ -57,16 +57,7 @@ button {
 <p>Sports, scores and entertainment all in one place.</p>
 </section>
 
-<section id="basketball" class="card">
-<h2>🏀 Basketball Free Throw</h2>
-<p>Try to make as many shots as you can!</p>
-<div id="ball">🏀</div>
-<p>Score: <span id="score">0</span></p>
-<p>Shots: <span id="shots">0</span></p>
-<button onclick="shoot()">SHOOT!</button>
-<button onclick="resetGame()">RESET</button>
-<p id="message">Take your shot!</p>
-</section>
+
 
 <section id="football" class="card">
 <h2>🏈 Football</h2>
@@ -74,37 +65,26 @@ button {
 </section>
 
 <section id="soccer" class="card">
-<h2>⚽ Soccer</h2>
-<p>Soccer news and fun coming soon!</p>
-</section>
-
-<script>
-let score = 0;
-let shots = 0;
-
-function shoot() {
-  shots++;
-  let made = Math.random() < 0.5;
-
-  if (made) {
-    score++;
-    document.getElementById("message").textContent = "SWISH! You scored! 🔥";
-  } else {
-    document.getElementById("message").textContent = "Missed! Try again!";
+<h2>⚽ Soccer</h2>  ballX = 225;
+      ballY = 255;
+      shooting = false;
+      drawCourt();
+    }
   }
 
-  document.getElementById("score").textContent = score;
-  document.getElementById("shots").textContent = shots;
+  animate();
 }
 
 function resetGame() {
   score = 0;
-  shots = 0;
   document.getElementById("score").textContent = score;
-  document.getElementById("shots").textContent = shots;
-  document.getElementById("message").textContent = "Take your shot!";
+  document.getElementById("message").textContent = "Aim and take your shot!";
+  ballX = 225;
+  ballY = 255;
+  shooting = false;
+  drawCourt();
 }
-</script>
 
-</body>
-</html>
+drawCourt();
+<p>Soccer news and fun coming soon!</p>
+</section>
